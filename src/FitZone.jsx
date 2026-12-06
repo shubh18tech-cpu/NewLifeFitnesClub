@@ -472,7 +472,7 @@ export default function FitZone() {
           </div>
         </section>
 
-        {/* FOOTER */}
+       
         <footer className="footer">
           <div className="f-grid">
             <div><Logo big /><p>Transform your body, stay healthy and become the best version of yourself.</p></div>
