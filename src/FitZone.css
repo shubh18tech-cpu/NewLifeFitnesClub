@@ -746,16 +746,45 @@ p {
   .f-grid {
     grid-template-columns: 1fr;
   }
-  .g-item {
-    flex-basis: 85%;
-    height: 200px;
-  }
   .hero {
     background-position: 75% center;
   }
   .f-grid > div {
     border: 0;
     padding: 0;
+  }
+
+  /* gallery mobile FIX: ek time par ek poori image, center me */
+  .gallery-wrap {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .gallery {
+    --gap: 0px;
+  }
+  .g-item {
+    flex: 0 0 100%;
+    height: 220px;
+    scroll-snap-align: center;
+  }
+  .g-btn {
+    width: 36px;
+    height: 36px;
+    opacity: 0.9;
+  }
+  .g-btn.prev {
+    left: 8px;
+  }
+  .g-btn.next {
+    right: 8px;
+  }
+  .g-btn:disabled {
+    opacity: 0.25;
+  }
+}
+@media (max-width: 520px) {
+  .g-item {
+    height: 200px;
   }
 }
 
@@ -801,9 +830,14 @@ a.ibox:hover {
   border-color: var(--gold);
 }
 
+/* WhatsApp: green circle + white real logo */
 .s-wa {
   background: #25d366;
+  color: #fff;
   border-radius: 50% !important;
+}
+.s-wa svg {
+  display: block;
 }
 
 .s-insta {
@@ -1006,7 +1040,7 @@ a.ibox:hover {
   }
 }
 
-/* facilities: 3 per row, last row center me */
+/* facilities: 4 cards -> desktop par 4 ek row me, tablet 2, mobile 1 */
 .fac-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1014,7 +1048,7 @@ a.ibox:hover {
   gap: 16px;
 }
 .fac-grid > .program {
-  flex: 0 0 calc((100% - 32px) / 3);
+  flex: 0 0 calc((100% - 48px) / 4);
 }
 
 @media (max-width: 900px) {
@@ -1025,5 +1059,203 @@ a.ibox:hover {
 @media (max-width: 520px) {
   .fac-grid > .program {
     flex-basis: 100%;
+  }
+}
+
+/* =====================================================
+   LEGACY SECTION (image jaisa layout)
+   ===================================================== */
+.legacy-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  min-height: 460px;
+}
+.legacy-img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0e0e0e;
+}
+.legacy-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center top;
+}
+/* photo right side se black me fade hoti hai */
+.legacy-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 55%, #0a0a0a 100%);
+}
+.legacy-text {
+  grid-column: 2;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.legacy-text .sec-label i {
+  width: 70px;
+}
+.legacy-text h2 {
+  font-family: "Montserrat", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(30px, 3.8vw, 54px);
+  line-height: 1.1;
+  margin: 12px 0 14px;
+}
+.legacy-text > p {
+  font-size: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* 3 cards */
+.l-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  text-align: left;
+}
+.l-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #100d06;
+  border: 1px solid var(--gold2);
+  border-radius: 14px;
+}
+.l-ico {
+  padding-right: 12px;
+  border-right: 1px solid var(--gold2);
+  display: grid;
+  place-items: center;
+}
+.l-card span {
+  display: block;
+  font-size: 12px;
+  color: #fff;
+}
+.l-card b {
+  display: block;
+  font-size: 13px;
+  color: var(--gold);
+  line-height: 1.25;
+}
+.l-card b.big {
+  font-size: 26px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+/* timeline: poori width */
+.l-timeline {
+  position: relative;
+  display: flex;
+  padding: 0 12.5%;
+  margin-top: 8px;
+}
+.l-timeline::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  box-shadow: 0 0 10px rgba(245, 184, 28, 0.6);
+}
+.l-step {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  text-align: center;
+}
+.l-dot {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0a0a0a;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 14px rgba(245, 184, 28, 0.35);
+}
+.l-step b {
+  display: block;
+  font-size: 14px;
+  color: var(--gold);
+}
+.l-step span {
+  font-size: 12px;
+  color: #fff;
+}
+
+/* CTA bar */
+.l-cta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 14px 22px;
+  border: 1px solid var(--gold2);
+  border-radius: 40px;
+  background: #100d06;
+}
+.l-cta p {
+  flex: 1;
+  color: #fff;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(15px, 2vw, 24px);
+}
+
+@media (max-width: 900px) {
+  .legacy-hero {
+    grid-template-columns: 1fr;
+  }
+  .legacy-img {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    inset: auto;
+  }
+  .legacy-img::after {
+    background: linear-gradient(transparent 50%, #0a0a0a);
+  }
+  .legacy-text {
+    grid-column: 1;
+    margin-top: 16px;
+  }
+  .l-cards {
+    grid-template-columns: 1fr;
+  }
+  .l-cta {
+    flex-wrap: wrap;
+    border-radius: 20px;
+  }
+  .l-cta .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  .l-timeline {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+  }
+  .l-timeline::before {
+    display: none;
   }
 }

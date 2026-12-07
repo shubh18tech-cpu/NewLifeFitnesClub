@@ -1,9 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Dumbbell, Users, Apple, HeartPulse, ArrowRight, ShieldCheck, Gift, Check,
-  Star, Quote, MapPin, Phone, Mail, Instagram, MessageCircle, ChevronRight,
-  ChevronLeft, Music, GraduationCap, Leaf, Weight, Sparkles, Trophy, Zap,
-  Stethoscope, Medal, Droplets, Flame,
+  Star, Quote, MapPin, Mail, Instagram, ChevronRight,
+  ChevronLeft, ChevronsRight, GraduationCap, Weight, Sparkles, Trophy, Zap,
+  Stethoscope, Medal, Activity, Footprints, Calendar, UserCheck, TrendingUp,
 } from "lucide-react";
 import "./FitZone.css";
 
@@ -11,10 +11,9 @@ import "./FitZone.css";
 const CLUB = {
   name: "New Life Fitness Club",
   short: "NEW LIFE",
+  since: 2019,
   logo: "/images/image.png", // original logo yahan rakho: public/images/logo.png
-  whatsapp: "917028026230", // country code ke saath, bina + ke
-  phone: "+91 70280 26230",
-  phoneLink: "tel:+917028026230",
+  whatsapp: "917028026230", // sirf WhatsApp form ke liye (website par dikhega nahi)
   email: "Vkhare9494@gmail.com",
   address:
     "2nd Floor, Commercial Hubtown Vedant, Nirmal Nagar, Kokri Agar, Sion, Mumbai, Maharashtra 400037",
@@ -33,7 +32,7 @@ const img = (name) => ({ "--img": `url(/images/${name}.jpg)` });
 
 const NAV = [
   ["Home", "home"], ["About", "about"], ["Services", "services"],
-  ["Facilities", "facilities"], ["Programs", "programs"], ["Gallery", "gallery"], ["Pricing", "pricing"],
+  ["Facilities", "facilities"], ["Gallery", "gallery"], ["Pricing", "pricing"],
   ["Testimonials", "testimonials"],
 ];
 const STATS = [
@@ -43,10 +42,8 @@ const STATS = [
   { icon: ShieldCheck, n: "100%", l: "Support & Guidance" },
 ];
 const SERVICES = [
-  { icon: Music, t: "Zumba" },
   { icon: Dumbbell, t: "Personal Training" },
   { icon: GraduationCap, t: "Youth Classes" },
-  { icon: Leaf, t: "Yoga Classes" },
   { icon: Weight, t: "Weight Training" },
   { icon: Sparkles, t: "Barre Classes" },
   { icon: HeartPulse, t: "Cardio Equipments" },
@@ -55,23 +52,15 @@ const SERVICES = [
   { icon: Apple, t: "Nutrition Coaching" },
   { icon: Stethoscope, t: "Physical Therapy" },
   { icon: Medal, t: "Powerlifting Training" },
+  { icon: Activity, t: "Rehab Training" },
+  { icon: Footprints, t: "Marathon Training" },
 ];
-// const FACILITIES = [
-//   { img: "weight-loss", t: "Weight Loss", d: "Burn calories and shed extra weight." },
-//   { img: "muscle-gain", t: "Muscle Gain", d: "Build lean muscle and increase strength." },
-//   { img: "strength", t: "Strength Training", d: "Get stronger and improve overall performance." },
-//   { img: "fitness", t: "General Fitness", d: "Stay active, fit and healthy every day." },
-// ];
+/* images: public/images/ me steamShoweRooms.jpg, weightTraining.jpg, jacuzzi.jpg, iceBath.jpg */
 const FACILITIES = [
-  { img: "steamShoweRooms", t: "Steam & Shower Rooms", d: "Burn calories and shed extra weight." },
-  { img: "kickboxing", t: "Kickboxing", d: "Build lean muscle and increase strength." },
+  { img: "steamShoweRooms", t: "Steam & Shower Rooms", d: "Relax and recover in clean steam and shower rooms." },
   { img: "weightTraining", t: "Weight Training", d: "Get stronger and improve overall performance." },
-  { img: "yoga", t: "Yoga", d: "Stay active, fit and healthy every day." },
-     {
-    img: "zumba",
-    t: "Zumba",
-    d: "Burn calories, boost energy and enjoy a fun full-body workout with dance moves."
-  },
+  { img: "jacuzzi", t: "Jacuzzi", d: "Unwind tired muscles with warm, soothing water jets." },
+  { img: "iceBath", t: "Ice Bath", d: "Cold plunge to speed up recovery and reduce soreness." },
 ];
 const PLANS = [
   { name: "Basic Plan", price: "1,499", items: ["Gym Access", "Basic Equipment Access", "Locker Room Access"] },
@@ -88,8 +77,18 @@ const GALLERY = [
   "extra/yellow-wall", "extra/cable-machine", "extra/smith-machine",
   "extra/benches", "extra/functional-area",
 ];
+const LEGACY_CARDS = [
+  { icon: Calendar, a: "Established", b: String(CLUB.since), big: true },
+  { icon: UserCheck, a: "Experienced", b: "Fitness Team" },
+  { icon: Users, a: "A Community", b: "Built on Consistency" },
+];
+const LEGACY_STEPS = [
+  { icon: Trophy, t: String(CLUB.since), d: "Our Journey begins" },
+  { icon: TrendingUp, t: "Growing Together" },
+  { icon: Star, t: "Stronger Every Day" },
+];
 const FOOTER_LINKS = [
-  ["Home", "home"], ["About Us", "about"], ["Services", "services"], ["Facilities", "facilities"], ["Programs", "programs"],
+  ["Home", "home"], ["About Us", "about"], ["Services", "services"], ["Facilities", "facilities"],
   ["Gallery", "gallery"], ["Pricing", "pricing"], ["Testimonials", "testimonials"], ["Contact", "contact"],
 ];
 
@@ -120,10 +119,17 @@ const Heading = ({ label, title, sub }) => (
   </div>
 );
 
+/* Asli WhatsApp brand logo (lucide me nahi hota) */
+const WhatsAppIcon = ({ size = 22 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+  </svg>
+);
+
 const Socials = () => (
   <div className="socials">
     <a className="s-insta" href={CLUB.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={20} /></a>
-    <a className="s-wa" href={`https://wa.me/${CLUB.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><MessageCircle size={20} /></a>
+    <a className="s-wa" href={`https://wa.me/${CLUB.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><WhatsAppIcon size={22} /></a>
     <a className="s-map" href={CLUB.map} target="_blank" rel="noopener noreferrer" aria-label="Google Map"><MapPin size={20} /></a>
   </div>
 );
@@ -174,6 +180,11 @@ const REVEALS = [
   [".sec-head", ""],
   [".about-img", ""],
   [".about-text", "from-right"],
+  [".legacy-img", ""],
+  [".legacy-text", "from-right"],
+  [".l-card", ""],
+  [".l-step", ""],
+  [".l-cta", ""],
   [".stat", ""],
   [".card", ""],
   [".program", ""],
@@ -265,232 +276,258 @@ export default function FitZone() {
   };
 
   return (
-    <>
+    <div className="fz">
+      {/* NAVBAR */}
+      <header className="nav">
+        <Logo />
+        <nav>
+          {NAV.map(([label, id]) => (
+            <a key={id} className={active === id ? "active" : ""} onClick={() => goTo(id)}>{label}</a>
+          ))}
+        </nav>
+        <button className="btn btn-gold btn-sm" onClick={() => enquire()}>Join Now <ArrowRight size={14} /></button>
+      </header>
 
-      <div className="fz">
-        {/* NAVBAR */}
-        <header className="nav">
-          <Logo />
-          <nav>
-            {NAV.map(([label, id]) => (
-              <a key={id} className={active === id ? "active" : ""} onClick={() => goTo(id)}>{label}</a>
-            ))}
-          </nav>
-          <button className="btn btn-gold btn-sm" onClick={() => enquire()}>Join Now <ArrowRight size={14} /></button>
-        </header>
+      {/* HERO */}
+      <section className="hero" id="home">
+        <div className="hero-text">
+          <small>SINCE {CLUB.since} &bull; STRONGER &bull; FITTER &bull; HEALTHIER</small>
+          <h1>TRAIN HARD.<br /><em>GET STRONGER.</em></h1>
+          <p>Join {CLUB.name} and transform your body with expert trainers, modern equipment and a supportive community.</p>
+          <div className="hero-btns">
+            <button className="btn btn-gold" onClick={() => enquire()}>Start Your Journey <ArrowRight size={15} /></button>
+          </div>
+        </div>
+      </section>
 
-        {/* HERO */}
-        <section className="hero" id="home">
-          <div className="hero-text">
-            <small>STRONGER &bull; FITTER &bull; HEALTHIER</small>
-            <h1>TRAIN HARD.<br /><em>GET STRONGER.</em></h1>
-            <p>Join {CLUB.name} and transform your body with expert trainers, modern equipment and a supportive community.</p>
-            <div className="hero-btns">
-              <button className="btn btn-gold" onClick={() => enquire()}>Start Your Journey <ArrowRight size={15} /></button>
+      {/* STATS */}
+      <section className="stats">
+        {STATS.map(({ icon: I, n, l }) => (
+          <div key={l} className="stat">
+            <I className="gold" size={32} />
+            <div><b>{n}</b><span>{l}</span></div>
+          </div>
+        ))}
+      </section>
+
+      {/* ABOUT */}
+      <section className="about" id="about">
+        <div className="about-img" style={img("about")} />
+        <div className="about-text">
+          <div className="sec-label left"><span>ABOUT US</span><i /></div>
+          <h2>More Than a Gym,<br />It's a <em>Lifestyle</em></h2>
+          <p>{CLUB.name} in Sion, Mumbai has been helping people reach their health and fitness goals since {CLUB.since}. With modern equipment, expert trainers, and a motivating environment, we make fitness simple and effective.</p>
+          <button className="btn btn-gold btn-sm" onClick={() => goTo("legacy")}>Learn More <ArrowRight size={14} /></button>
+        </div>
+      </section>
+
+      {/* LEGACY */}
+      <section className="section legacy" id="legacy">
+        <div className="legacy-hero">
+          <div className="legacy-img" style={img("legacy")} />
+
+          <div className="legacy-text">
+            <div className="sec-label"><i /><span>OUR LEGACY</span><i /></div>
+            <h2>Stronger Together.<br /><em>Since {CLUB.since}.</em></h2>
+            <p>Building healthier lifestyles through expert guidance, dedicated training and a community that keeps you moving forward.</p>
+
+            <div className="l-cards">
+              {LEGACY_CARDS.map(({ icon: I, a, b, big }) => (
+                <div key={a} className="l-card">
+                  <div className="l-ico"><I className="gold" size={34} /></div>
+                  <div><span>{a}</span><b className={big ? "big" : ""}>{b}</b></div>
+                </div>
+              ))}
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* STATS */}
-        <section className="stats">
-          {STATS.map(({ icon: I, n, l }) => (
-            <div key={l} className="stat">
-              <I className="gold" size={32} />
-              <div><b>{n}</b><span>{l}</span></div>
+        <div className="l-timeline">
+          {LEGACY_STEPS.map(({ icon: I, t, d }) => (
+            <div key={t} className="l-step">
+              <div className="l-dot"><I size={22} className="gold" /></div>
+              <b>{t}</b>
+              {d && <span>{d}</span>}
             </div>
           ))}
-        </section>
-
-        {/* ABOUT */}
-        <section className="about" id="about">
-          <div className="about-img" style={img("about")} />
-          <div className="about-text">
-            <div className="sec-label left"><span>ABOUT US</span><i /></div>
-            <h2>More Than a Gym,<br />It's a <em>Lifestyle</em></h2>
-            <p>{CLUB.name} in Sion, Mumbai is dedicated to helping you achieve your health and fitness goals. With modern equipment, expert trainers, and a motivating environment, we make fitness simple and effective.</p>
-            <button className="btn btn-gold btn-sm" onClick={() => goTo("services")}>Learn More <ArrowRight size={14} /></button>
-          </div>
-        </section>
-
-        {/* SERVICES */}
-        <section className="section" id="services">
-          <Heading label="OUR SERVICES" title="What We Offer" sub="We provide the best fitness services to help you stay fit and healthy." />
-          <div className="grid-4 services">
-            {SERVICES.map(({ icon: I, t }) => (
-              <div key={t} className="card service">
-                <I className="gold" size={34} />
-                <h4>{t}</h4>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* FACILITIES */}
-    {/* FACILITIES */}
-<section className="section" id="facilities">
-  <Heading
-    label="OUR FACILITIES"
-    title="Our Facilities"
-    sub="Everything you need under one roof for a complete workout experience."
-  />
-
-  <div className="fac-grid">
-    {FACILITIES.map((p) => (
-      <div
-        key={p.t}
-        className="program"
-        style={img(p.img)}
-        onClick={() =>
-          enquire(`Hi, I want to know more about the ${p.t} program.`)
-        }
-      >
-        <div>
-          <h4>{p.t}</h4>
-          <p>{p.d}</p>
         </div>
-      </div>
-    ))}
-  </div>
-</section>
-        {/* PRICING */}
-        <section className="section" id="pricing">
-          <Heading label="PRICING & MEMBERSHIP PLANS" title="Choose the Plan That Fits You" sub="Flexible membership plans with exciting offers." />
-          <div className="plans">
-            {PLANS.map((p) => (
-              <div key={p.name} className={`plan ${p.popular ? "popular" : ""}`}>
-                {p.popular && <div className="tag">MOST POPULAR</div>}
-                <h3>{p.name}</h3>
-                <div className="price">&#8377;{p.price}<small> /month</small></div>
-                <ul>
-                  {p.items.map((i) => (
-                    <li key={i}><span className="tick"><Check size={11} /></span>{i}</li>
-                  ))}
-                </ul>
-                <button
-                  className={`btn ${p.popular ? "btn-gold" : "btn-outline"} full`}
-                  onClick={() => enquire(`Hi, I am interested in the ${p.name} (Rs. ${p.price}/month).`)}
-                >
-                  Get Started
-                </button>
-              </div>
-            ))}
-          </div>
-          <div className="offer">
-            <Gift className="gold" size={26} />
-            <p><b>Special Offer:</b> Get <em>50% OFF</em> on Annual Membership - Limited Time!</p>
-            <button className="btn btn-gold btn-sm" onClick={() => enquire("Hi, I want to claim the 50% OFF Annual Membership offer.")}>
-              Grab Offer Now <ArrowRight size={14} />
-            </button>
-          </div>
-        </section>
 
-        {/* GALLERY */}
-        <section className="section" id="gallery">
-          <Heading label="OUR GALLERY" title="Inside Our Gym" sub="Take a look at our world-class facilities and workout space." />
-          <Gallery />
-        </section>
+        <div className="l-cta">
+          <ChevronsRight className="gold" size={30} />
+          <p>Experience. Commitment. <em>Your Progress.</em></p>
+          <button className="btn btn-gold btn-sm" onClick={() => enquire()}>
+            Start Your Journey <ArrowRight size={14} />
+          </button>
+        </div>
+      </section>
 
-        {/* TESTIMONIALS */}
-        <section className="section" id="testimonials">
-          <Heading label="TESTIMONIALS" title="What Our Members Say" />
-          <div className="grid-3">
-            {REVIEWS.map((r) => (
-              <div key={r.n} className="card review">
-                <div className="stars">
-                  <Quote className="gold" size={22} />
-                  {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="#f5b81c" stroke="#f5b81c" />)}
-                </div>
-                <p>"{r.t}"</p>
-                <div className="who">
-                  <div className="avatar" style={bg(`avatar${r.a}`)} />
-                  <div><b>{r.n}</b><span>{r.m}</span></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CONTACT */}
-        <section className="section" id="contact">
-          <Heading label="CONTACT US" title="Get in Touch" sub="Have questions? We're here to help. Reach out to us anytime." />
-          <div className="contact">
-            <div className="info">
-              <div className="row">
-                <a className="ibox" href={CLUB.map} target="_blank" rel="noopener noreferrer"><MapPin className="gold" /></a>
-                <div><b>Our Location</b><a href={CLUB.map} target="_blank" rel="noopener noreferrer"><span>{CLUB.address}</span></a></div>
-              </div>
-              <div className="row">
-                <a className="ibox" href={CLUB.phoneLink}><Phone className="gold" /></a>
-                <div><b>Phone Number</b><a href={CLUB.phoneLink}><span>{CLUB.phone}</span></a></div>
-              </div>
-              <div className="row">
-                <a className="ibox" href={`mailto:${CLUB.email}`}><Mail className="gold" /></a>
-                <div><b>Email Address</b><a href={`mailto:${CLUB.email}`}><span>{CLUB.email}</span></a></div>
-              </div>
-              <b className="follow">Follow Us</b>
-              <Socials />
+      {/* SERVICES */}
+      <section className="section" id="services">
+        <Heading label="OUR SERVICES" title="What We Offer" sub="We provide the best fitness services to help you stay fit and healthy." />
+        <div className="grid-4 services">
+          {SERVICES.map(({ icon: I, t }) => (
+            <div key={t} className="card service">
+              <I className="gold" size={34} />
+              <h4>{t}</h4>
             </div>
+          ))}
+        </div>
+      </section>
 
-            <form className="form" onSubmit={sendWhatsApp} noValidate>
-              <div className="two">
-                <div className="field">
-                  <input name="name" placeholder="Your Name" value={form.name} onChange={onChange} />
-                  {errors.name && <small className="err">{errors.name}</small>}
-                </div>
-                <div className="field">
-                  <input name="email" type="email" placeholder="Your Email" value={form.email} onChange={onChange} />
-                  {errors.email && <small className="err">{errors.email}</small>}
-                </div>
+      {/* FACILITIES */}
+      <section className="section" id="facilities">
+        <Heading
+          label="OUR FACILITIES"
+          title="Our Facilities"
+          sub="Everything you need under one roof for a complete workout experience."
+        />
+        <div className="fac-grid">
+          {FACILITIES.map((p) => (
+            <div
+              key={p.t}
+              className="program"
+              style={img(p.img)}
+              onClick={() => enquire(`Hi, I want to know more about ${p.t}.`)}
+            >
+              <div>
+                <h4>{p.t}</h4>
+                <p>{p.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section className="section" id="pricing">
+        <Heading label="PRICING & MEMBERSHIP PLANS" title="Choose the Plan That Fits You" sub="Flexible membership plans with exciting offers." />
+        <div className="plans">
+          {PLANS.map((p) => (
+            <div key={p.name} className={`plan ${p.popular ? "popular" : ""}`}>
+              {p.popular && <div className="tag">MOST POPULAR</div>}
+              <h3>{p.name}</h3>
+              <div className="price">&#8377;{p.price}<small> /month</small></div>
+              <ul>
+                {p.items.map((i) => (
+                  <li key={i}><span className="tick"><Check size={11} /></span>{i}</li>
+                ))}
+              </ul>
+              <button
+                className={`btn ${p.popular ? "btn-gold" : "btn-outline"} full`}
+                onClick={() => enquire(`Hi, I am interested in the ${p.name} (Rs. ${p.price}/month).`)}
+              >
+                Get Started
+              </button>
+            </div>
+          ))}
+        </div>
+        <div className="offer">
+          <Gift className="gold" size={26} />
+          <p><b>Special Offer:</b> Get <em>50% OFF</em> on Annual Membership - Limited Time!</p>
+          <button className="btn btn-gold btn-sm" onClick={() => enquire("Hi, I want to claim the 50% OFF Annual Membership offer.")}>
+            Grab Offer Now <ArrowRight size={14} />
+          </button>
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section className="section" id="gallery">
+        <Heading label="OUR GALLERY" title="Inside Our Gym" sub="Take a look at our world-class facilities and workout space." />
+        <Gallery />
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="section" id="testimonials">
+        <Heading label="TESTIMONIALS" title="What Our Members Say" />
+        <div className="grid-3">
+          {REVIEWS.map((r) => (
+            <div key={r.n} className="card review">
+              <div className="stars">
+                <Quote className="gold" size={22} />
+                {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="#f5b81c" stroke="#f5b81c" />)}
+              </div>
+              <p>"{r.t}"</p>
+              <div className="who">
+                <div className="avatar" style={bg(`avatar${r.a}`)} />
+                <div><b>{r.n}</b><span>{r.m}</span></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="section" id="contact">
+        <Heading label="CONTACT US" title="Get in Touch" sub="Have questions? We're here to help. Reach out to us anytime." />
+        <div className="contact">
+          <div className="info">
+            <div className="row">
+              <a className="ibox" href={CLUB.map} target="_blank" rel="noopener noreferrer"><MapPin className="gold" /></a>
+              <div><b>Our Location</b><a href={CLUB.map} target="_blank" rel="noopener noreferrer"><span>{CLUB.address}</span></a></div>
+            </div>
+            <div className="row">
+              <a className="ibox" href={`mailto:${CLUB.email}`}><Mail className="gold" /></a>
+              <div><b>Email Address</b><a href={`mailto:${CLUB.email}`}><span>{CLUB.email}</span></a></div>
+            </div>
+            <b className="follow">Follow Us</b>
+            <Socials />
+          </div>
+
+          <form className="form" onSubmit={sendWhatsApp} noValidate>
+            <div className="two">
+              <div className="field">
+                <input name="name" placeholder="Your Name" value={form.name} onChange={onChange} />
+                {errors.name && <small className="err">{errors.name}</small>}
               </div>
               <div className="field">
-                <input name="phone" type="tel" placeholder="Phone Number" value={form.phone} onChange={onChange} />
-                {errors.phone && <small className="err">{errors.phone}</small>}
-              </div>
-              <div className="field">
-                <textarea name="message" rows="4" placeholder="Your Message" value={form.message} onChange={onChange} />
-                {errors.message && <small className="err">{errors.message}</small>}
-              </div>
-              <button type="submit" className="btn btn-gold full">Send Message <ArrowRight size={15} /></button>
-            </form>
-          </div>
-
-          <div className="map-wrap">
-            <iframe
-              title={`${CLUB.name} location`}
-              src={CLUB.mapEmbed}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <div className="map-card">
-              <b>{CLUB.name}</b>
-              <span>{CLUB.address}</span>
-            </div>
-            <a className="btn btn-gold btn-sm map-open" href={CLUB.map} target="_blank" rel="noopener noreferrer">
-              Open in Google Maps <ArrowRight size={14} />
-            </a>
-          </div>
-        </section>
-
-       
-        <footer className="footer">
-          <div className="f-grid">
-            <div><Logo big /><p>Transform your body, stay healthy and become the best version of yourself.</p></div>
-            <div>
-              <h5>Quick Links</h5>
-              <div className="f-cols">
-                {FOOTER_LINKS.map(([l, id]) => <a key={id} onClick={() => goTo(id)}><ChevronRight size={12} />{l}</a>)}
+                <input name="email" type="email" placeholder="Your Email" value={form.email} onChange={onChange} />
+                {errors.email && <small className="err">{errors.email}</small>}
               </div>
             </div>
-            {/* <div>
-              <h5>Our Programs</h5>
-              {PROGRAMS.map((p) => <a key={p.t} onClick={() => goTo("programs")}><ChevronRight size={12} />{p.t}</a>)}
-            </div> */}
-            <div><h5>Follow Us</h5><Socials /></div>
+            <div className="field">
+              <input name="phone" type="tel" placeholder="Phone Number" value={form.phone} onChange={onChange} />
+              {errors.phone && <small className="err">{errors.phone}</small>}
+            </div>
+            <div className="field">
+              <textarea name="message" rows="4" placeholder="Your Message" value={form.message} onChange={onChange} />
+              {errors.message && <small className="err">{errors.message}</small>}
+            </div>
+            <button type="submit" className="btn btn-gold full">Send Message <ArrowRight size={15} /></button>
+          </form>
+        </div>
+
+        <div className="map-wrap">
+          <iframe
+            title={`${CLUB.name} location`}
+            src={CLUB.mapEmbed}
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          <div className="map-card">
+            <b>{CLUB.name}</b>
+            <span>{CLUB.address}</span>
           </div>
-          <div className="copy">&copy; 2026 {CLUB.name}. All Rights Reserved.</div>
-        </footer>
-      </div>
-    </>
+          <a className="btn btn-gold btn-sm map-open" href={CLUB.map} target="_blank" rel="noopener noreferrer">
+            Open in Google Maps <ArrowRight size={14} />
+          </a>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="f-grid">
+          <div><Logo big /><p>Transform your body, stay healthy and become the best version of yourself. Serving Mumbai since {CLUB.since}.</p></div>
+          <div>
+            <h5>Quick Links</h5>
+            <div className="f-cols">
+              {FOOTER_LINKS.map(([l, id]) => <a key={id} onClick={() => goTo(id)}><ChevronRight size={12} />{l}</a>)}
+            </div>
+          </div>
+          <div><h5>Follow Us</h5><Socials /></div>
+        </div>
+        <div className="copy">&copy; 2026 {CLUB.name}. All Rights Reserved.</div>
+      </footer>
+    </div>
   );
 }
