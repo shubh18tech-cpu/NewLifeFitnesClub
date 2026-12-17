@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
-  Dumbbell, Users, Apple, HeartPulse, ArrowRight, ShieldCheck, Gift, Check,
+  Dumbbell, Users, Apple, HeartPulse, ArrowRight, ShieldCheck, CreditCard, Check,
   Star, Quote, MapPin, Mail, Instagram, ChevronRight,
   ChevronLeft, ChevronsRight, GraduationCap, Weight, Sparkles, Trophy, Zap,
   Stethoscope, Medal, Activity, Footprints, Calendar, UserCheck, TrendingUp,
@@ -57,16 +57,51 @@ const SERVICES = [
 ];
 /* images: public/images/ me steamShoweRooms.jpg, weightTraining.jpg, jacuzzi.jpg, iceBath.jpg */
 const FACILITIES = [
-  { img: "steamShoweRooms", t: "Steam & Shower Rooms", d: "Relax and recover in clean steam and shower rooms." },
-  { img: "weightTraining", t: "Weight Training", d: "Get stronger and improve overall performance." },
-  { img: "jacuzzi", t: "Jacuzzi", d: "Unwind tired muscles with warm, soothing water jets." },
-  { img: "iceBath", t: "Ice Bath", d: "Cold plunge to speed up recovery and reduce soreness." },
+  { img: "weightTraining", t: "General Training", d: "Guided workouts on the gym floor." },
+  { img: "steamShoweRooms", t: "Steam & Shower", d: "Steam on Tuesday & Saturday. Shower available." },
+  { img: "bmiReport", t: "BMI Report", d: "Know your BMI and track progress." },
+  { img: "dietChart", t: "Diet Chart", d: "A food plan to support your training." },
+  { img: "openLockers", t: "Open Lockers", d: "Keep your belongings while you work out." },
 ];
+/* ===== PRICING (membership poster ke hisab se) ===== */
 const PLANS = [
-  { name: "Basic Plan", price: "1,499", items: ["Gym Access", "Basic Equipment Access", "Locker Room Access"] },
-  { name: "Premium Plan", price: "2,499", popular: true, items: ["Gym Access", "Group Classes", "Nutrition Guidance"] },
-  { name: "Pro Plan", price: "3,999", items: ["Personal Trainer (12 Sessions)", "All Group Classes", "Diet Plan + Consultation"] },
+  {
+    name: "Gym Membership",
+    rates: [
+      ["1 Month", "5,000"],
+      ["3 Months", "13,000"],
+      ["6 Months", "19,000"],
+      ["12 Months", "26,000"],
+    ],
+   items: ["General Training", "Steam (Tuesday & Saturday)", "Shower", "BMI Report", "Diet Chart", "Open Lockers"],
+free: { "1 Month": "1 Month", "3 Months": "3 Months", "6 Months": "6 Months" },
+  },
+  {
+    name: "Personal Training",
+    rates: [
+      ["1 Month", "12,000"],
+      ["3 Months", "36,000"],
+      ["6 Months", "72,000"],
+      ["12 Months", "1,44,000"],
+    ],
+    items: [
+      "Fitness Test",
+      "BMI Check",
+      "Diet Chart",
+      "100% Transformation Guarantee",
+    ],
+  },
 ];
+const ADDONS = [
+  { t: "Jacuzzi Per Session", p: "1,000" },
+  { t: "Ice Bath Per Session", p: "1,000" },
+];
+const POLICY = [
+  "No Refund Policy: Once membership is purchased, no refund will be given under any circumstances.",
+  "Membership transfer is strictly not allowed to active or past members.",
+  "Membership Transfer Fee: ₹1,770",
+];
+
 const REVIEWS = [
   { a: 1, n: "Rohit Sharma", m: "Member for 8 Months", t: "Best gym in the city! The trainers are very supportive and the environment is amazing. Highly recommend!" },
   { a: 2, n: "Priya Mehta", m: "Member for 6 Months", t: "Great equipment, clean space and friendly staff. I've seen real results in just 2 months!" },
@@ -189,6 +224,9 @@ const REVEALS = [
   [".card", ""],
   [".program", ""],
   [".plan", ""],
+  [".addons", ""],
+  [".pay-note", ""],
+  [".policy", ""],
   [".offer", ""],
   [".g-item", ""],
   [".info .row", "from-left"],
@@ -400,32 +438,73 @@ export default function FitZone() {
 
       {/* PRICING */}
       <section className="section" id="pricing">
-        <Heading label="PRICING & MEMBERSHIP PLANS" title="Choose the Plan That Fits You" sub="Flexible membership plans with exciting offers." />
+        <Heading label="MEMBERSHIP PLANS" title="Choose the Plan That Fits You" sub="Simple pricing for every goal. Tap any duration to enquire." />
+
         <div className="plans">
           {PLANS.map((p) => (
-            <div key={p.name} className={`plan ${p.popular ? "popular" : ""}`}>
-              {p.popular && <div className="tag">MOST POPULAR</div>}
-              <h3>{p.name}</h3>
-              <div className="price">&#8377;{p.price}<small> /month</small></div>
-              <ul>
+            <div key={p.name} className="plan">
+              <div className="plan-head"><h3>{p.name}</h3></div>
+
+            <ul className="rates">
+  {p.rates.map(([d, pr]) => {
+    const free = p.free?.[d];
+    return (
+      <li
+        key={d}
+        onClick={() => enquire(`Hi, I am interested in the ${p.name} - ${d}${free ? ` + ${free} FREE` : ""} (Rs. ${pr}).`)}
+      >
+        <span>
+          {d}
+          {free && <em className="free">+ {free} FREE</em>}
+        </span>
+        <b>&#8377;{pr}</b>
+      </li>
+    );
+  })}
+</ul>
+
+              <ul className="perks">
                 {p.items.map((i) => (
                   <li key={i}><span className="tick"><Check size={11} /></span>{i}</li>
                 ))}
               </ul>
+
               <button
-                className={`btn ${p.popular ? "btn-gold" : "btn-outline"} full`}
-                onClick={() => enquire(`Hi, I am interested in the ${p.name} (Rs. ${p.price}/month).`)}
+                className="btn btn-gold full"
+                onClick={() => enquire(`Hi, I am interested in the ${p.name}.`)}
               >
-                Get Started
+                Get Started <ArrowRight size={14} />
               </button>
             </div>
           ))}
         </div>
+
+        <div className="addons">
+          {ADDONS.map((a) => (
+            <div key={a.t} className="addon">
+              <span>{a.t}</span>
+              <b>&#8377;{a.p}</b>
+            </div>
+          ))}
+        </div>
+
+        <div className="pay-note">
+          <CreditCard size={16} />
+          <span>No cash accepted. Only online payment accepted.</span>
+        </div>
+
+        <div className="policy">
+          <h4>Gym Membership Rules &amp; Policy</h4>
+          <ol>
+            {POLICY.map((t) => <li key={t}>{t}</li>)}
+          </ol>
+        </div>
+
         <div className="offer">
-          <Gift className="gold" size={26} />
-          <p><b>Special Offer:</b> Get <em>50% OFF</em> on Annual Membership - Limited Time!</p>
-          <button className="btn btn-gold btn-sm" onClick={() => enquire("Hi, I want to claim the 50% OFF Annual Membership offer.")}>
-            Grab Offer Now <ArrowRight size={14} />
+          <CreditCard className="gold" size={26} />
+          <p><b>EMI Option</b> available on <em>Gym Membership</em></p>
+          <button className="btn btn-gold btn-sm" onClick={() => enquire("Hi, I want to know about the EMI option on Gym Membership.")}>
+            Ask About EMI <ArrowRight size={14} />
           </button>
         </div>
       </section>

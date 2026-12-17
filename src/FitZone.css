@@ -386,62 +386,91 @@ p {
   color: var(--gold);
 }
 
-/* pricing */
+/* =====================================================
+   PRICING (membership plans)
+   ===================================================== */
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 820px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 860px;
   margin: 0 auto;
-  align-items: end;
+  align-items: stretch;
 }
 .plan {
   position: relative;
-  padding: 20px;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
   background: #0f0f0f;
   border: 1px solid var(--gold2);
-  border-radius: 12px;
+  border-radius: 16px;
+  transition: 0.3s;
 }
-.plan.popular {
-  padding-top: 30px;
+.plan:hover {
   box-shadow: 0 0 25px rgba(245, 184, 28, 0.25);
-  border-width: 2px;
+  transform: translateY(-4px);
 }
-.tag {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--gold);
-  color: #000;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 3px 14px;
-  border-radius: 0 0 8px 8px;
+.plan-head {
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5c23a, #c98a1f);
+  color: #111;
 }
-.plan h3 {
-  font-size: 18px;
-}
-.price {
-  font-size: 34px;
+.plan-head h3 {
+  font-size: 20px;
   font-weight: 900;
-  margin: 8px 0 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
-.price small {
-  font-size: 13px;
-  font-weight: 400;
-}
-.plan ul {
+
+/* duration + price rows */
+.plan .rates {
   list-style: none;
-  text-align: left;
-  margin: 0 0 16px 8px;
+  margin: 14px 0 6px;
 }
-.plan li {
+.plan .rates li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 8px;
+  border-bottom: 1px dashed #2a2a2a;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.plan .rates li:last-child {
+  border-bottom: 0;
+}
+.plan .rates li:hover {
+  background: rgba(245, 184, 28, 0.08);
+  border-radius: 8px;
+}
+.plan .rates span {
+  font-size: 14px;
+  color: #fff;
+}
+.plan .rates b {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+/* included features */
+.plan .perks {
+  list-style: none;
+  margin: 6px 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex: 1;
+}
+.plan .perks li {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
+  color: #e5e5e5;
   margin: 8px 0;
 }
 .tick {
@@ -450,16 +479,87 @@ p {
   border-radius: 50%;
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
 }
+
+/* jacuzzi / ice bath add-ons */
+.addons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 860px;
+  margin: 22px auto 0;
+}
+.addon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #100d06;
+  border: 1px solid var(--gold2);
+  border-radius: 30px;
+  font-size: 14px;
+}
+.addon b {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* online payment note */
+.pay-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 860px;
+  margin: 18px auto 0;
+  padding: 10px 16px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+/* rules & policy */
+.policy {
+  max-width: 860px;
+  margin: 18px auto 0;
+  padding: 16px 20px;
+  background: #0f0f0f;
+  border: 1px solid #232323;
+  border-radius: 12px;
+}
+.policy h4 {
+  font-size: 14px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.policy ol {
+  margin-left: 18px;
+}
+.policy li {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+/* EMI bar */
 .offer {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
-  max-width: 820px;
+  max-width: 860px;
   margin: 20px auto 0;
   padding: 10px 18px;
   border: 1px solid var(--gold2);
@@ -785,6 +885,13 @@ p {
 @media (max-width: 520px) {
   .g-item {
     height: 200px;
+  }
+  .addon {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pay-note {
+    font-size: 11px;
   }
 }
 
@@ -1231,6 +1338,19 @@ a.ibox:hover {
     height: 320px;
     inset: auto;
   }
+
+  .plan .rates .free {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+}
+@media (min-width: 901px) {
+  .fac-grid > .program { flex-basis: calc((100% - 32px) / 3); }
+}
+@media (min-width: 1101px) {
+  .fac-grid > .program { flex-basis: calc((100% - 64px) / 5); }
+}
+
   .legacy-img::after {
     background: linear-gradient(transparent 50%, #0a0a0a);
   }
